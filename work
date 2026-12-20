@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work | Bellamacchina</title>
+    <meta name="description" content="Selected work by Bellamacchina.">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Work | Bellamacchina">
+    <meta property="og:image" content="images/work/thumbs/img-1114.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --focus: #0057d9;
+            --serif: "Cormorant Garamond", "Freight Big Pro", Georgia, "Times New Roman", serif;
+            --gutter: clamp(1.25rem, 5vw, 4rem);
+            --header-h: 4.25rem;
+            --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--serif);
+            line-height: 1.35;
+        }
+
+        /* Invisible, full-width top bar */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+            height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+            padding: env(safe-area-inset-top, 0px) clamp(1rem, 3vw, 2rem) 0;
+            background: transparent;
+        }
+
+        .wordmark {
+            color: var(--text);
+            font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+            text-decoration-thickness: 1px;
+        }
+
+        .site-nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); }
+
+        .site-nav a {
+            color: var(--text);
+            font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.6rem);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+            text-decoration-thickness: 1px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 520px) {
+            .wordmark { font-size: 1.3rem; letter-spacing: 0.06em; }
+            .site-nav { gap: 0.9rem; }
+            .site-nav a { font-size: 1rem; letter-spacing: 0.06em; }
+        }
+
+        a:focus-visible, .star:focus-visible, .lightbox-close:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 4px;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+        }
+
+        /* ---------- Constellation ---------- */
+        .work {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: calc(var(--header-h) + 1rem) var(--gutter) 3rem;
+        }
+
+        /* Fallback layout (no JavaScript): a wrapped row of small images */
+        .constellation {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .constellation img { display: block; height: 9rem; width: auto; }
+
+        /* Scattered layout, positions are set by the script */
+        .constellation.is-scattered { display: block; position: relative; }
+        .is-scattered li { position: absolute; }
+        .is-scattered .star,
+        .is-scattered img { width: 100%; height: 100%; }
+
+        .star {
+            position: relative;
+            display: block;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+            transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.35s;
+        }
+
+        @media (hover: hover) {
+            .star:hover {
+                z-index: 2;
+                transform: scale(1.14);
+                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+            }
+            .constellation:has(.star:hover) .star:not(:hover) { opacity: 0.55; }
+        }
+        .star:focus-visible { z-index: 2; transform: scale(1.14); }
+
+        /* The original is hidden while its enlarged copy is showing */
+        .star.is-open { visibility: hidden; transition: none; transform: none; }
+
+        /* ---------- Expanded image ---------- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(255, 255, 255, 0);
+            -webkit-backdrop-filter: blur(0);
+            backdrop-filter: blur(0);
+            transition: background-color 0.4s, backdrop-filter 0.4s, -webkit-backdrop-filter 0.4s;
+            cursor: zoom-out;
+            overscroll-behavior: contain;
+        }
+        .lightbox[hidden] { display: none; }
+        .lightbox.is-visible {
+            background: rgba(255, 255, 255, 0.88);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+
+        .lightbox-img {
+            position: fixed;
+            max-width: none;
+            transform-origin: 0 0;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            cursor: default;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Close button is for keyboard users; clicking outside the image also closes it */
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.25rem;
+            padding: 0.25rem 0.75rem;
+            border: 0;
+            background: none;
+            color: var(--text);
+            font: 400 2.25rem/1 var(--serif);
+            cursor: pointer;
+            opacity: 0;
+        }
+        .lightbox-close:focus-visible { opacity: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .star, .lightbox { transition: none; }
+            .star:hover, .star:focus-visible { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="index.html" aria-label="Bellamacchina home">Bellamacchina</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="main.html">EQ List</a>
+            <a href="work.html" aria-current="page">Work</a>
+        </nav>
+    </header>
+
+    <main class="work">
+        <h1 class="visually-hidden">Work</h1>
+
+        <!-- One <li> per image. To swap an image, change data-full (large version),
+             the img src (small version), alt, and the width/height of the small version. -->
+        <ul class="constellation" id="constellation">
+            <li><button class="star" type="button" data-full="images/work/full/img-1114.jpg"><img src="images/work/thumbs/img-1114.jpg" alt="Dark green Fiat Panda 4x4 Sisley parked in a small square beside a bronze statue" width="640" height="480" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-1261-2.jpg"><img src="images/work/thumbs/img-1261-2.jpg" alt="White Fiat Panda parked in a narrow alley with washing hanging overhead" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-2595.jpg"><img src="images/work/thumbs/img-2595.jpg" alt="Red Fiat Panda parked in front of a rock wall inside a tunnel garage" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-2596.jpg"><img src="images/work/thumbs/img-2596.jpg" alt="Green Fiat Panda 4x4 parked against a rock wall, with a red Panda beside it" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-6862.jpg"><img src="images/work/thumbs/img-6862.jpg" alt="Dark Fiat Panda 4x4 seen from behind between stacks of firewood, with mountains beyond" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-6959.jpg"><img src="images/work/thumbs/img-6959.jpg" alt="Green Fiat Panda 4x4 Sisley parked beside a road sign and a grass verge" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-7134.jpg"><img src="images/work/thumbs/img-7134.jpg" alt="Pale green Fiat Panda parked beneath graffiti and a painted portrait" width="640" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-pwagon.jpg"><img src="images/work/thumbs/img-pwagon.jpg" alt="Silver Fiat Panda seen from behind with a roof rack and a sticker on the tailgate" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-1114.jpg"><img src="images/work/thumbs/img-1114.jpg" alt="Dark green Fiat Panda 4x4 Sisley parked in a small square beside a bronze statue" width="640" height="480" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-1261-2.jpg"><img src="images/work/thumbs/img-1261-2.jpg" alt="White Fiat Panda parked in a narrow alley with washing hanging overhead" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-2595.jpg"><img src="images/work/thumbs/img-2595.jpg" alt="Red Fiat Panda parked in front of a rock wall inside a tunnel garage" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-2596.jpg"><img src="images/work/thumbs/img-2596.jpg" alt="Green Fiat Panda 4x4 parked against a rock wall, with a red Panda beside it" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-6862.jpg"><img src="images/work/thumbs/img-6862.jpg" alt="Dark Fiat Panda 4x4 seen from behind between stacks of firewood, with mountains beyond" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-6959.jpg"><img src="images/work/thumbs/img-6959.jpg" alt="Green Fiat Panda 4x4 Sisley parked beside a road sign and a grass verge" width="480" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-7134.jpg"><img src="images/work/thumbs/img-7134.jpg" alt="Pale green Fiat Panda parked beneath graffiti and a painted portrait" width="640" height="640" decoding="async"></button></li>
+            <li><button class="star" type="button" data-full="images/work/full/img-pwagon.jpg"><img src="images/work/thumbs/img-pwagon.jpg" alt="Silver Fiat Panda seen from behind with a roof rack and a sticker on the tailgate" width="480" height="640" decoding="async"></button></li>
+        </ul>
+    </main>
+
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
+        <img class="lightbox-img" id="lightbox-img" alt="">
+    </div>
+
+    <script>
+    (function () {
+        var list = document.getElementById('constellation');
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lightbox-img');
+        var closeBtn = lb.querySelector('.lightbox-close');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        /* ---------- Scatter the images ---------- */
+        function rng(seed) {
+            return function () {
+                seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+                var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+                t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+
+        var lastWidth = 0;
+        function layout() {
+            var items = Array.prototype.slice.call(list.children);
+            var n = items.length;
+            var W = list.clientWidth;
+            if (!n || !W) return;
+            lastWidth = window.innerWidth;
+
+            var rand = rng(7);   // fixed seed: the arrangement is the same on every visit
+            var top = list.getBoundingClientRect().top + window.scrollY;
+            var availH = Math.max(360, window.innerHeight - top - 48);
+
+            // Choose a number of rows so cells are roughly square, then share the images
+            // out evenly between rows so every part of the page is populated.
+            var maxPerRow = Math.max(1, Math.floor(W / 150));
+            var rows = Math.round(Math.sqrt(n * availH / W));
+            rows = Math.min(n, Math.max(1, rows, Math.ceil(n / maxPerRow)));
+            var cellH = Math.max(availH / rows, (W / Math.ceil(n / rows)) * 0.85);
+
+            var k = 0;
+            for (var r = 0; r < rows; r++) {
+                var count = Math.floor((r + 1) * n / rows) - Math.floor(r * n / rows);
+                var cellW = W / count;
+                var base = Math.min(cellW, cellH) * 0.7;
+                for (var c = 0; c < count; c++, k++) {
+                    var li = items[k];
+                    var img = li.querySelector('img');
+                    var ratio = img.getAttribute('width') / img.getAttribute('height');
+                    var size = base * (0.72 + 0.28 * rand());
+                    var w = ratio >= 1 ? size : size * ratio;
+                    var h = ratio >= 1 ? size / ratio : size;
+                    li.style.width = w + 'px';
+                    li.style.height = h + 'px';
+                    li.style.left = (c * cellW + (cellW - w) * (0.15 + 0.7 * rand())) + 'px';
+                    li.style.top = (r * cellH + (cellH - h) * (0.15 + 0.7 * rand())) + 'px';
+                }
+            }
+            list.style.height = (rows * cellH) + 'px';
+            list.classList.add('is-scattered');
+        }
+
+        layout();
+        window.addEventListener('resize', function () {
+            if (window.innerWidth !== lastWidth) layout();   // ignore mobile address-bar height changes
+        });
+
+        /* ---------- Expand and close ---------- */
+        var current = null, state = 'closed', geo = null;
+        var EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+
+        function dur(ms) { return reduce.matches ? 0 : ms; }
+
+        // A finished "fill: forwards" animation keeps holding its last frame, which would
+        // otherwise be applied to the next image that opens. Always remove them.
+        function clearAnimations() {
+            lbImg.getAnimations().forEach(function (a) { a.cancel(); });
+        }
+
+        function open(btn) {
+            if (state !== 'closed') return;
+            state = 'opening';
+            current = btn;
+            clearAnimations();
+            var thumb = btn.querySelector('img');
+            var r = thumb.getBoundingClientRect();
+            var ratio = thumb.getAttribute('width') / thumb.getAttribute('height');
+
+            var w = window.innerWidth * 0.9, h = w / ratio;
+            var maxH = window.innerHeight * 0.86;
+            if (h > maxH) { h = maxH; w = h * ratio; }
+            var left = (window.innerWidth - w) / 2, top = (window.innerHeight - h) / 2;
+            geo = { left: left, top: top, w: w, h: h };
+
+            lbImg.style.left = left + 'px';
+            lbImg.style.top = top + 'px';
+            lbImg.style.width = w + 'px';
+            lbImg.style.height = h + 'px';
+            lbImg.alt = thumb.alt;
+            lbImg.src = thumb.currentSrc || thumb.src;   // already loaded, so it appears instantly
+
+            lb.hidden = false;
+            lb.getBoundingClientRect();                  // let the browser register the start state
+            lb.classList.add('is-visible');
+            btn.classList.add('is-open');
+
+            var a = lbImg.animate([
+                { transform: 'translate(' + (r.left - left) + 'px,' + (r.top - top) + 'px) scale(' + (r.width / w) + ',' + (r.height / h) + ')' },
+                { transform: 'none' }
+            ], { duration: dur(520), easing: EASE });
+            a.onfinish = function () { state = 'open'; };
+            closeBtn.focus({ preventScroll: true });
+
+            // Swap in the large version once it has loaded
+            var big = new Image();
+            big.src = btn.dataset.full;
+            big.decode().then(function () { if (current === btn) lbImg.src = big.src; }).catch(function () {});
+        }
+
+        function close(instant) {
+            if (state === 'closed' || state === 'closing') return;
+            state = 'closing';
+            var btn = current;
+            var thumb = btn.querySelector('img');
+            var r = thumb.getBoundingClientRect();
+            lb.classList.remove('is-visible');
+
+            function done() {
+                clearAnimations();
+                lb.hidden = true;
+                lbImg.removeAttribute('src');
+                btn.classList.remove('is-open');
+                btn.focus({ preventScroll: true });
+                current = null;
+                state = 'closed';
+            }
+            if (instant) { done(); return; }
+
+            var a = lbImg.animate([
+                { transform: 'none' },
+                { transform: 'translate(' + (r.left - geo.left) + 'px,' + (r.top - geo.top) + 'px) scale(' + (r.width / geo.w) + ',' + (r.height / geo.h) + ')' }
+            ], { duration: dur(400), easing: EASE, fill: 'forwards' });
+            a.onfinish = done;
+        }
+
+        list.addEventListener('click', function (e) {
+            var btn = e.target.closest('.star');
+            if (btn) open(btn);
+        });
+
+        // Clicking anywhere outside the image (the backdrop) closes it
+        lb.addEventListener('click', function (e) {
+            if (e.target !== lbImg) close();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (state === 'closed') return;
+            if (e.key === 'Escape') { close(); return; }
+            if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); return; }
+            if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
+        });
+
+        // Keep the page still behind the open image
+        lb.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+        lb.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+        window.addEventListener('resize', function () { if (state !== 'closed') close(true); });
+    })();
+    </script>
+</body>
+</html>
