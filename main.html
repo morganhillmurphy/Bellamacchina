@@ -1,43 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bellamacchina 2D: Home</title>
-    <link rel="stylesheet" href="homepage.css">
-    
+    <title>EQ List | Bellamacchina</title>
+    <meta name="description" content="Bellamacchina: digital and analogue tech. Camera, lighting and workstation kit for hire, plus darkroom printing.">
+    <meta name="theme-color" content="#fffdec">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="EQ List | Bellamacchina">
+    <meta property="og:description" content="Camera, lighting and workstation kit, plus darkroom printing.">
+    <meta property="og:image" content="images/bm-logo-green.png">
+
+    <link rel="preload" as="image" href="images/bm-logo-green.png">
+
+    <!-- Freight (used in the PDF) is an Adobe Fonts typeface. Cormorant Garamond is a free stand-in. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #fffdec;
+            --green: #025f38;
+            --text: #111111;
+            --muted: #2a2a2a;
+            --focus: #0057d9;
+            --serif: "Cormorant Garamond", "Freight Big Pro", Georgia, "Times New Roman", serif;
+            --gutter: clamp(1.5rem, 6vw, 5rem);
+            --header-h: 4.25rem;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--serif);
+            font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.3rem);
+            line-height: 1.35;
+        }
+
+        .page {
+            display: grid;
+            grid-template-rows: 1fr auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: calc(var(--gutter) + var(--header-h)) var(--gutter) var(--gutter);
+        }
+
+        /* Floating header */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+            height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+            padding: env(safe-area-inset-top, 0px) clamp(1rem, 3vw, 2rem) 0;
+            background: transparent;
+        }
+
+        .wordmark {
+            color: var(--text);
+            font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+            text-decoration-thickness: 1px;
+        }
+
+        .site-nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); }
+
+        .site-nav a {
+            color: var(--text);
+            font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.6rem);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+            text-decoration-thickness: 1px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 520px) {
+            .wordmark { font-size: 1.3rem; letter-spacing: 0.06em; }
+            .site-nav { gap: 0.9rem; }
+            .site-nav a { font-size: 1rem; letter-spacing: 0.06em; }
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gutter);
+            align-items: center;
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Left column: identity */
+        .identity {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.75rem;
+        }
+
+        .logo-link { display: block; line-height: 0; width: min(100%, 360px); }
+        .logo { width: 100%; height: auto; }
+
+        .tagline { margin: 0; font-weight: 700; font-size: 1.15em; }
+        .handle { margin: 0; font-style: italic; }
+        .email { color: var(--text); text-decoration: none; }
+        .email:hover { text-decoration: underline; }
+
+        /* Right column: kit list */
+        .menu { max-width: 36rem; }
+
+        .menu h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0 0 0.15rem;
+            font-size: 1em;
+            font-weight: 700;
+        }
+        .menu h2.ruled::after {
+            content: "";
+            flex: 0 1 12rem;
+            border-top: 1px solid currentColor;
+        }
+
+        .menu section + section { margin-top: 1.75rem; }
+
+        .menu ul { list-style: none; margin: 0; padding: 0; }
+        .menu li { font-weight: 700; }
+        .menu li + li { margin-top: 0.05rem; }
+
+        .menu .detail {
+            display: block;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .menu .note { font-weight: 400; font-style: italic; }
+
+        /* "Misc" list is set in regular weight */
+        .menu .misc li { font-weight: 400; }
+
+        .menu p { margin: 0; font-style: italic; }
+
+        .footer-note {
+            margin: var(--gutter) 0 0;
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .site-nav a:focus-visible, .wordmark:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 4px;
+        }
+
+        /* Tablet and phone: stack the columns */
+        @media (max-width: 800px) {
+            .columns {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .menu { max-width: none; }
+        }
+
+        @media print {
+            .page { min-height: auto; padding: 0; }
+        }
+    </style>
 </head>
-<body style="background-color:white;">
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="index.html" aria-label="Bellamacchina home">Bellamacchina</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="main.html" aria-current="page">EQ List</a>
+            <a href="work.html">Work</a>
+        </nav>
+    </header>
 
-<div class="outer-container">
-<div class="top-bar">
-        <div class="logo-box">
-            <a href="index.html"><img class="logo-black" src="Images/bm-type.png" alt="BM-Logo"></a>
-            
-        </div>
-    <div class="info-box">
-        <div class="spacer-box">
-            </div>
-        
-        <div class="contact-box">       
-            </div>
-        <div class="index-box">
-            </div>
-        <div class="about-box">
+    <div class="page">
+        <main class="columns">
 
-        </div>
+            <div class="identity">
+                <a class="logo-link" href="index.html" aria-label="Bellamacchina home">
+                    <img class="logo" src="images/bm-logo-green.png" alt="Bellamacchina Bm logo" width="2026" height="1539">
+                </a>
+                <h1 class="tagline">Digital and Analogue Tech</h1>
+                <p class="handle">@Bellamacchina.World</p>
+                <p><a class="email" href="mailto:morgan@bellamacchina.world">morgan@bellamacchina.world</a></p>
+            </div>
 
+            <div class="menu">
+                <section aria-labelledby="operator-heading">
+                    <h2 id="operator-heading" class="ruled">Operator only</h2>
+                    <ul>
+                        <li>Location-ready cheeseplate kit</li>
+                        <li>Macbook Pro 14” M4 Pro</li>
+                        <li>Eizo CG2420</li>
+                        <li>Eizo CG2420 Satellite monitor</li>
+                        <li>iPad 12.9”</li>
+                        <li>Hollyland 4K Pyro S Kit</li>
+                        <li>CalDigit TS5</li>
+                        <li>Nikon D850 Kit</li>
+                        <li>Fuji GFX 100ii Kit <span class="note">[available for jobs of 3+ days]</span></li>
+                        <li>Mamiya RZ67Proii kit
+                            <span class="detail">90mm, 128mm, 140mm, Polaroid back, Prism finder, Film back, Extension tube no.1 45mm</span>
+                        </li>
+                        <li>Pentax 67ii
+                            <span class="detail">1x body kit, 90mm f2.8, 50mm f4</span>
+                        </li>
+                        <li>Contax G2 Kit
+                            <span class="detail">28mm, 45mm, 90mm, 2 x TLA140</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="darkroom-heading">
+                    <h2 id="darkroom-heading">Darkroom Printing</h2>
+                    <p>including scan and dust. Equivalent to around £35 per 10x12 print</p>
+                </section>
+
+                <section aria-labelledby="misc-heading">
+                    <h2 id="misc-heading">Misc</h2>
+                    <ul class="misc">
+                        <li>Profoto B1X 500w</li>
+                        <li>Profoto D10 500w</li>
+                        <li>Profoto 5ft Octo</li>
+                        <li>Profoto dish</li>
+                    </ul>
+                </section>
+            </div>
+
+        </main>
+
+        <footer>
+            <p class="footer-note">European passport / Full Driving License</p>
+        </footer>
     </div>
-</div>
-<div></div>
-<div>
-    <div></div>
-    <div class="Centrebox">
-        <img class="bellainfo" src="Images/Bellamacchina Digital [2026].jpg"">
-    </div>
-    <div></div> </div>
-</div>
-<div></div>
-</div>
 </body>
 </html>
